@@ -11,7 +11,9 @@ from pathlib import Path
 
 import joblib
 import pandas as pd
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 
 from serving.schemas import V_FIELDS, Health, Prediction, Transaction
 
@@ -41,6 +43,14 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="Fraud Scoring API", version="1.0.0", lifespan=lifespan)
 
+
+@app.exception_handler(RequestValidationError)
+async def validation_error(request: Request, exc: RequestValidationError):
+    # Default handler echoes the bad input back; NaN/inf can't be JSON-encoded -> 500.
+    # Return field + message only, so any bad payload gets a clean 422.
+    errors = [{"field": ".".join(str(p) for p in e["loc"]), "msg": e["msg"]} for e in exc.errors()]
+    log.warning("Rejected request: %s", errors)
+    return JSONResponse(status_code=422, content={"detail": errors})
 
 def input_warnings(row: dict) -> list:
     """Flag nulls and values outside the training range (scored anyway, but surfaced)."""
