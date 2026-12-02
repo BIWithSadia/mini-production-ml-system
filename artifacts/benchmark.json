@@ -1,0 +1,20 @@
+{
+  "n_requests": 500,
+  "n_warmup": 20,
+  "mode": "sequential, single client, localhost",
+  "end_to_end_ms": {
+    "p50": 31.78,
+    "p95": 51.14,
+    "p99": 91.78,
+    "mean": 34.56,
+    "max": 160.23
+  },
+  "server_inference_ms": {
+    "p50": 23.11,
+    "p95": 36.14,
+    "p99": 64.08,
+    "mean": 24.49,
+    "max": 81.33
+  },
+  "throughput_rps": 28.9
+}
