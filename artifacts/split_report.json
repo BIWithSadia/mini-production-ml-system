@@ -1,0 +1,40 @@
+{
+  "cutoffs_seconds": {
+    "train_end": 132929.0,
+    "val_end": 151328.1
+  },
+  "partitions": {
+    "train": {
+      "rows": 198652,
+      "fraud": 366,
+      "fraud_rate_pct": 0.184,
+      "time_range": [
+        0.0,
+        132929.0
+      ]
+    },
+    "val": {
+      "rows": 42718,
+      "fraud": 56,
+      "fraud_rate_pct": 0.131,
+      "time_range": [
+        132930.0,
+        151328.0
+      ]
+    },
+    "test": {
+      "rows": 42721,
+      "fraud": 52,
+      "fraud_rate_pct": 0.122,
+      "time_range": [
+        151329.0,
+        172792.0
+      ]
+    }
+  },
+  "leakage_audit": {
+    "train_max_time_lt_val_min": true,
+    "val_max_time_lt_test_min": true,
+    "time_not_used_as_feature": true
+  }
+}
